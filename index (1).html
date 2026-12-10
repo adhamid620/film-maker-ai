@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صانع الأفلام AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d32;--line:#293550;--text:#f5f7ff;--muted:#aab5cc;--accent:#7c8cff}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#0b1020,#151b31);color:var(--text);min-height:100vh}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(24px,4vw,38px);margin:0}main{max-width:980px;margin:35px auto;padding:0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:20px}
+p{color:var(--muted);line-height:1.8}.actions{display:flex;gap:10px;flex-wrap:wrap}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:12px;background:#0f172a;color:var(--text)}
+button{cursor:pointer;background:var(--accent);border:0;color:white;font-weight:bold}
+button.secondary{background:#26334f}.methods,.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.method,.package{border:1px solid var(--line);border-radius:14px;padding:16px;background:#10182b}
+.package{cursor:pointer}.package.selected{border:2px solid var(--accent);background:#1b2542}
+.package h3,.method h3{margin:0 0 8px}.muted{font-size:13px;color:var(--muted)}
+label{display:block;margin:12px 0 6px}input,select{width:100%}.hidden{display:none}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+
+.auth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.status{padding:10px;border-radius:10px;background:#0f172a;color:#cbd5e1;min-height:42px}.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<header><h1 id="brand">صانع الأفلام AI</h1><button class="secondary" id="langBtn" type="button">English</button></header>
+<main>
+<section class="panel" id="authPanel">
+<h2 id="authTitle">الحساب وتسجيل الدخول</h2>
+<p id="authIntro">سجّل الدخول لحفظ مشاريعك على حسابك.</p>
+<div class="auth-grid">
+<div><label id="emailLabel" for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div><label id="passwordLabel" for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+</div>
+<div class="auth-actions">
+<button id="signUpBtn" type="button">إنشاء حساب</button>
+<button id="signInBtn" class="secondary" type="button">تسجيل الدخول</button>
+<button id="googleBtn" class="secondary" type="button">الدخول عبر Google</button>
+<button id="signOutBtn" class="secondary hidden" type="button">تسجيل الخروج</button>
+</div>
+<p class="status" id="authStatus" aria-live="polite">غير مسجل الدخول</p>
+<p class="muted" id="creditStatus">الرصيد: —</p>
+</section>
+<section class="panel">
+<h2 id="welcome">حوّل قصتك إلى فيلم</h2><p id="intro">اكتب فكرة فيلمك، جهّز المشاهد، ثم تابع مشروعك من مكان واحد.</p>
+<label id="storyLabel" for="story">فكرة الفيلم أو القصة</label>
+<textarea id="story" rows="5" style="width:100%;padding:14px;border-radius:12px;background:#0f172a;color:white;border:1px solid #293550" placeholder="اكتب قصتك هنا..."></textarea>
+<div class="actions" style="margin-top:14px"><button id="saveBtn" type="button">حفظ الفكرة</button><button class="secondary" id="paymentBtn" type="button">شراء الأرصدة</button></div>
+<p class="muted" id="saveStatus" aria-live="polite"></p>
+</section>
+<section class="panel hidden" id="payment">
+<h2 id="payTitle">باقات الأرصدة</h2><p id="payIntro">اختر الباقة المناسبة لك. الأسعار بالدولار الأمريكي.</p>
+<div class="packages" id="packages">
+<div class="package selected" data-package="مجانية"><h3 data-ar="مجانية" data-en="Free">مجانية</h3><strong>50</strong><p class="muted" data-ar="رصيد" data-en="credits">رصيد</p><b>$0</b></div>
+<div class="package" data-package="أساسية"><h3 data-ar="أساسية" data-en="Basic">أساسية</h3><strong>500</strong><p class="muted" data-ar="رصيد" data-en="credits">رصيد</p><b>$5</b></div>
+<div class="package" data-package="احترافية"><h3 data-ar="احترافية" data-en="Pro">احترافية</h3><strong>1,500</strong><p class="muted" data-ar="رصيد" data-en="credits">رصيد</p><b>$12</b></div>
+<div class="package" data-package="مميزة"><h3 data-ar="مميزة" data-en="Premium">مميزة</h3><strong>5,000</strong><p class="muted" data-ar="رصيد" data-en="credits">رصيد</p><b>$30</b></div>
+</div>
+<h3 id="chooseMethod">اختر وسيلة الدفع</h3>
+<div class="methods">
+<div class="method"><h3>GoPay</h3><p class="muted" id="gopayDesc">تحويل يدوي إلى رقم الاستقبال:</p><strong dir="ltr">+6285922237647</strong></div>
+<div class="method"><h3>DANA / Ria</h3><p class="muted" id="danaDesc">رقم محفظة DANA للتحويل:</p><strong dir="ltr">082310296561</strong></div>
+<div class="method"><h3>PayPal</h3><p class="muted" id="paypalDesc">الدفع الإلكتروني عبر PayPal بعد ربط حساب التاجر.</p><span class="muted" id="paypalNote">غير مفعّل بعد</span></div>
+</div>
+<label id="receiptLabel" for="receipt">إرفاق إيصال التحويل (للدفع اليدوي)</label><input id="receipt" type="file" accept="image/*,.pdf">
+<div class="actions" style="margin-top:14px"><button id="submitBtn" type="button">إرسال طلب الدفع للمراجعة</button></div>
+<p class="muted" id="selectionStatus" aria-live="polite"></p>
+<p class="muted" id="warning">هذه واجهة تجريبية فقط. لا ترسل الأموال من هذه الصفحة؛ لم يتم ربط بوابات الدفع أو رفع الإيصالات إلى خادم آمن بعد.</p>
+</section>
+</main>
+<footer id="footer">نسخة تجريبية — يلزم إعداد الخادم وربط خدمات الدفع قبل استقبال المدفوعات.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://yvysjpddyltlaauamsnr.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_YoBlHz4fCQ2xLxvNoGzEEA_YFWXMS-Z';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null;
+let lang='ar', selected='مجانية';
+const words={
+ar:{dir:'rtl',authTitle:'الحساب وتسجيل الدخول',authIntro:'سجّل الدخول لحفظ مشاريعك على حسابك.',emailLabel:'البريد الإلكتروني',passwordLabel:'كلمة المرور',signUp:'إنشاء حساب',signIn:'تسجيل الدخول',google:'الدخول عبر Google',signOut:'تسجيل الخروج',notSigned:'غير مسجل الدخول',brand:'صانع الأفلام AI',welcome:'حوّل قصتك إلى فيلم',intro:'اكتب فكرة فيلمك، جهّز المشاهد، ثم تابع مشروعك من مكان واحد.',storyLabel:'فكرة الفيلم أو القصة',placeholder:'اكتب قصتك هنا...',save:'حفظ الفكرة',paymentBtn:'شراء الأرصدة',saved:'تم حفظ الفكرة في هذا المتصفح.',payTitle:'باقات الأرصدة',payIntro:'اختر الباقة المناسبة لك. الأسعار بالدولار الأمريكي.',chooseMethod:'اختر وسيلة الدفع',gopayDesc:'تحويل يدوي إلى رقم الاستقبال:',danaDesc:'رقم محفظة DANA للتحويل:',paypalDesc:'الدفع الإلكتروني عبر PayPal بعد ربط حساب التاجر.',paypalNote:'غير مفعّل بعد',receiptLabel:'إرفاق إيصال التحويل (للدفع اليدوي)',submit:'إرسال طلب الدفع للمراجعة',warning:'هذه واجهة تجريبية فقط. لا ترسل الأموال من هذه الصفحة؛ لم يتم ربط بوابات الدفع أو رفع الإيصالات إلى خادم آمن بعد.',footer:'نسخة تجريبية — يلزم إعداد الخادم وربط خدمات الدفع قبل استقبال المدفوعات.',langBtn:'English',credits:'رصيد',selected:'الباقة المختارة: ',receiptMissing:'اختر باقة وأرفق الإيصال بعد إتمام التحويل. هذه النسخة لا ترسل الطلب فعلياً بعد.'},
+en:{dir:'ltr',authTitle:'Account and sign in',authIntro:'Sign in to save your projects to your account.',emailLabel:'Email address',passwordLabel:'Password',signUp:'Create account',signIn:'Sign in',google:'Continue with Google',signOut:'Sign out',notSigned:'Not signed in',brand:'AI Film Maker',welcome:'Turn your story into a film',intro:'Write your film idea, prepare scenes, and manage your project in one place.',storyLabel:'Film idea or story',placeholder:'Write your story here...',save:'Save idea',paymentBtn:'Buy credits',saved:'Your idea was saved in this browser.',payTitle:'Credit packages',payIntro:'Choose a package. Prices are in US dollars.',chooseMethod:'Choose a payment method',gopayDesc:'Manual transfer to this receiving number:',danaDesc:'DANA wallet number for transfers:',paypalDesc:'Online PayPal payment after merchant account setup.',paypalNote:'Not activated yet',receiptLabel:'Attach transfer receipt (manual payments)',submit:'Submit payment for review',warning:'Prototype only. Do not send money from this page; payment gateways and secure receipt uploads are not connected.',footer:'Prototype — server setup and payment integrations are required before accepting payments.',langBtn:'العربية',credits:'credits',selected:'Selected package: ',receiptMissing:'Choose a package and attach a receipt after transferring. This version does not submit requests yet.'}
+};
+function setLanguage(){const w=words[lang];document.documentElement.lang=lang;document.documentElement.dir=w.dir;
+const ids=['authTitle','authIntro','emailLabel','passwordLabel','brand','welcome','intro','storyLabel','payTitle','payIntro','chooseMethod','gopayDesc','danaDesc','paypalDesc','paypalNote','receiptLabel','warning','footer','langBtn'];
+ids.forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=w[id]});
+document.getElementById('signUpBtn').textContent=w.signUp;document.getElementById('signInBtn').textContent=w.signIn;document.getElementById('googleBtn').textContent=w.google;document.getElementById('signOutBtn').textContent=w.signOut;document.getElementById('saveBtn').textContent=w.save;document.getElementById('paymentBtn').textContent=w.paymentBtn;document.getElementById('submitBtn').textContent=w.submit;document.getElementById('story').placeholder=w.placeholder;
+document.querySelectorAll('.package p').forEach(e=>e.textContent=w.credits);
+document.querySelectorAll('.package h3').forEach(e=>e.textContent=e.dataset[lang]);
+}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';setLanguage()};
+async function refreshSession(){
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ currentUser=session?.user||null;
+ const status=document.getElementById('authStatus');
+ document.getElementById('signOutBtn').classList.toggle('hidden',!currentUser);
+ document.getElementById('signInBtn').classList.toggle('hidden',!!currentUser);
+ document.getElementById('signUpBtn').classList.toggle('hidden',!!currentUser);
+ document.getElementById('googleBtn').classList.toggle('hidden',!!currentUser);
+ if(currentUser){status.textContent=(lang==='ar'?'تم تسجيل الدخول: ':'Signed in: ')+currentUser.email; await loadCredits();}
+ else {status.textContent=words[lang].notSigned;document.getElementById('creditStatus').textContent=lang==='ar'?'الرصيد: —':'Credits: —';}
+}
+async function loadCredits(){
+ const {data,error}=await supabaseClient.from('profiles').select('credits').eq('id',currentUser.id).maybeSingle();
+ document.getElementById('creditStatus').textContent=error?(lang==='ar'?'تعذر قراءة الرصيد؛ تحقق من عمود credits وسياسات RLS.':'Could not read credits; check the credits column and RLS policies.'):(lang==='ar'?'الرصيد: ':'Credits: ')+(data?.credits??0);
+}
+function authError(e){document.getElementById('authStatus').textContent=(lang==='ar'?'تعذر إتمام العملية: ':'Could not complete: ')+(e?.message||'Unknown error');}
+document.getElementById('signUpBtn').onclick=async()=>{const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||!password)return authError({message:lang==='ar'?'أدخل البريد وكلمة المرور':'Enter email and password'});const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)return authError(error);document.getElementById('authStatus').textContent=data.session?(lang==='ar'?'تم إنشاء الحساب وتسجيل الدخول.':'Account created and signed in.'):(lang==='ar'?'تم إنشاء الحساب. تحقق من بريدك لتأكيده ثم سجّل الدخول.':'Account created. Check your email to confirm, then sign in.');await refreshSession();};
+document.getElementById('signInBtn').onclick=async()=>{const {data,error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value});if(error)return authError(error);await refreshSession();};
+document.getElementById('googleBtn').onclick=async()=>{const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)authError(error);};
+document.getElementById('signOutBtn').onclick=async()=>{const {error}=await supabaseClient.auth.signOut();if(error)return authError(error);await refreshSession();};
+supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshSession,0)});
+document.getElementById('saveBtn').onclick=async()=>{const story=document.getElementById('story').value.trim();if(!story){document.getElementById('saveStatus').textContent=lang==='ar'?'اكتب القصة أولاً.':'Write your story first.';return;}try{localStorage.setItem('filmIdea',story);}catch(e){}if(!currentUser){document.getElementById('saveStatus').textContent=lang==='ar'?'حُفظت على هذا الجهاز فقط. سجّل الدخول أولاً لحفظها في حسابك.':'Saved on this device only. Sign in first to save it to your account.';return;}document.getElementById('saveStatus').textContent=lang==='ar'?'جارٍ حفظ المشروع في حسابك...':'Saving project to your account...';const {error}=await supabaseClient.from('film_projects').insert({user_id:currentUser.id,title:story.slice(0,70),story:story});document.getElementById('saveStatus').textContent=error?((lang==='ar'?'تعذر الحفظ في الحساب: ':'Could not save to account: ')+error.message):(lang==='ar'?'تم حفظ المشروع في حسابك على Supabase.':'Project saved to your Supabase account.');};
+document.getElementById('paymentBtn').onclick=()=>document.getElementById('payment').classList.toggle('hidden');
+document.querySelectorAll('.package').forEach(el=>el.onclick=()=>{document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selected=el.dataset.package;document.getElementById('selectionStatus').textContent=words[lang].selected+el.querySelector('h3').textContent});
+document.getElementById('submitBtn').onclick=()=>{document.getElementById('selectionStatus').textContent=words[lang].receiptMissing};
+setLanguage();
+try{const saved=localStorage.getItem('filmIdea');if(saved)document.getElementById('story').value=saved;}catch(e){}
+refreshSession();
+</script>
+</body></html>
