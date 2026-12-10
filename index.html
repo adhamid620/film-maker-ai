@@ -94,9 +94,65 @@ function authFail(e){msg('authStatus',copy[lang].authError+(e?.message||'Unknown
 async function refreshAuth(){const {data,error}=await db.auth.getSession();if(error){authFail(error);return}user=data.session?.user||null;$('logoutBtn').classList.toggle('hidden',!user);$('signupBtn').classList.toggle('hidden',!!user);$('loginBtn').classList.toggle('hidden',!!user);$('googleBtn').classList.toggle('hidden',!!user);if(user){msg('authStatus',copy[lang].signed+(user.email||''));await loadCredits();await loadProjects()}else{msg('authStatus',copy[lang].notSigned);$('credits').textContent='—';projectCache=[];renderProjects()}}
 async function loadCredits(){const {data,error}=await db.from('profiles').select('credits').eq('id',user.id).maybeSingle();$('credits').textContent=error?'—':(data?.credits??0)}
 async function loadProjects(){if(!user){renderProjects();return}msg('projects','');msg('projectStatus',copy[lang].loading);const {data,error}=await db.from('film_projects').select('id,title,story,genre,duration_minutes,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);if(error){msg('projectStatus',copy[lang].loadError+error.message);return}projectCache=data||[];$('projectCount').textContent=projectCache.length;renderProjects();msg('projectStatus',copy[lang].saved)}
-
 async function makeScenes(){
  const story=$('story').value.trim();
+
+ if(!story){
+  msg('projectStatus',copy[lang].needStory);
+  return;
+ }
+
+ const btn=$('prepareBtn');
+ btn.disabled=true;
+ btn.textContent=lang==='ar'?'جارٍ توليد المشاهد...':'Generating scenes...';
+
+ msg('projectStatus',lang==='ar'?'جارٍ الاتصال بالذكاء الاصطناعي...':'Connecting to AI...');
+
+ try{
+  const {data,error}=await db.functions.invoke('index-ts',{
+   body:{
+    story:story,
+    genre:$('genre').value,
+    durationMinutes:Number($('duration').value)
+   }
+  });
+
+  if(error) throw error;
+
+  if(!data || !Array.isArray(data.scenes)){
+   throw new Error(data?.message||'لم تصل المشاهد من الخادم');
+  }
+
+  const root=$('scenes');
+  root.innerHTML='';
+
+  data.scenes.forEach((scene,i)=>{
+   const box=document.createElement('div');
+   box.className='scene';
+
+   const heading=document.createElement('b');
+   heading.textContent=scene.title||scene.name||
+    ((lang==='ar'?'المشهد ':'Scene ')+(i+1));
+
+   const p=document.createElement('p');
+   p.textContent=typeof scene==='string'
+    ?scene
+    :(scene.description||scene.summary||scene.action||scene.visual||scene.prompt||scene.content||'');
+
+   box.append(heading,p);
+   root.append(box);
+  });
+
+  msg('projectStatus',lang==='ar'?'تم توليد المشاهد بنجاح.':'Scenes generated successfully.');
+
+ }catch(error){
+  msg('projectStatus',(lang==='ar'?'فشل التوليد: ':'Generation failed: ')+(error.message||'Unknown error'));
+ }finally{
+  btn.disabled=false;
+  btn.textContent=copy[lang].prepare;
+ }
+}
+
  if(!story){
   msg('projectStatus',copy[lang].needStory);
   return;
