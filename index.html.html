@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>صانع الأفلام AI</title>
+<style>
+:root{--bg:#0b1020;--panel:#141b30;--panel2:#1a2440;--line:#2b3858;--text:#f4f6ff;--muted:#aab5cf;--accent:#7d8cff;--accent2:#a18cff;--good:#56d6a0;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#202b50 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-weight:700}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#273452;color:var(--text);border:1px solid var(--line)}.danger{background:#482d42}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px max(4%,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0b1020d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7d8cff,#b07cff);display:grid;place-items:center;font-size:22px}.brand h1{font-size:18px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.header-actions{display:flex;gap:8px;align-items:center}.header-actions button{padding:9px 12px}
+main{max-width:1180px;margin:28px auto;padding:0 18px 50px}.hero{padding:26px 0 22px}.eyebrow{color:#b4bdff;font-size:13px;font-weight:bold}.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.25;margin:12px 0}.hero p{color:var(--muted);max-width:700px;line-height:1.9;margin:0}
+.layout{display:grid;grid-template-columns: minmax(0,1.6fr) minmax(270px,.8fr);gap:18px}.panel{background:linear-gradient(160deg,#17203a,#11182b);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 16px 45px #0002}.panel h3{margin:0 0 14px;font-size:19px}.panel p{color:var(--muted);line-height:1.8}
+.field{margin:14px 0}.field label{display:block;margin-bottom:8px;font-size:13px;color:#dce2ff}.field input,.field textarea,.field select{width:100%;background:#0d1426;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}.field textarea{min-height:170px;resize:vertical;line-height:1.8}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hint{font-size:12px;color:var(--muted)}.status{padding:11px 13px;background:#0c1426;border:1px solid var(--line);border-radius:11px;color:#cbd5ef;font-size:13px;line-height:1.7;min-height:42px;overflow-wrap:anywhere}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:10px}.auth .field{margin:0}.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0e162a;border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.project-list{display:grid;gap:10px}.project{padding:13px;background:#0e162a;border:1px solid var(--line);border-radius:13px}.project strong{display:block;margin-bottom:6px}.project small{color:var(--muted)}
+.scene{border:1px solid var(--line);background:#0d1528;padding:14px;border-radius:13px;margin:9px 0}.scene b{color:#c4caff}.scene p{margin:7px 0 0;font-size:13px}
+.note{border-right:3px solid var(--warn);padding:10px 13px;background:#2a2419;border-radius:8px;color:#f3dfb7;font-size:12px;line-height:1.8}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{padding-top:18px}.panel{padding:17px}header{padding:13px 15px}.brand h1{font-size:15px}}
+@media(max-width:480px){.two,.auth{grid-template-columns:1fr}.header-actions button{font-size:12px;padding:8px}.brand small{display:none}.hero h2{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🎬</div><div><h1 id="brandName">صانع الأفلام AI</h1><small id="brandSub">استوديو قصتك من الفكرة إلى الفيلم</small></div></div>
+ <div class="header-actions"><button class="secondary" id="langBtn">English</button><button class="secondary hidden" id="logoutBtn">تسجيل الخروج</button></div>
+</header>
+<main>
+ <section class="hero"><div class="eyebrow" id="eyebrow">استوديو صناعة الأفلام</div><h2 id="heroTitle">حوّل فكرتك إلى مشروع فيلم منظم</h2><p id="heroText">اكتب قصتك، حدّد نوع الفيلم ومدته، حضّر المشاهد واحفظ مشروعك في حسابك للعودة إليه لاحقًا.</p></section>
+ <div class="layout">
+  <div>
+   <section class="panel">
+    <h3 id="createTitle">إنشاء مشروع جديد</h3>
+    <div class="field"><label id="storyLabel" for="story">فكرة الفيلم أو القصة</label><textarea id="story" placeholder="اكتب ملخص قصتك أو فكرتك هنا..."></textarea></div>
+    <div class="two">
+     <div class="field"><label id="genreLabel" for="genre">نوع الفيلم</label><select id="genre"><option value="دراما">دراما</option><option value="رومانسي">رومانسي</option><option value="مغامرة">مغامرة</option><option value="كوميدي">كوميدي</option><option value="وثائقي">وثائقي</option><option value="خيال علمي">خيال علمي</option><option value="رعب">رعب</option></select></div>
+     <div class="field"><label id="durationLabel" for="duration">مدة الفيلم</label><select id="duration"><option value="1">دقيقة واحدة</option><option value="2">دقيقتان</option><option value="3">3 دقائق</option><option value="5" selected>5 دقائق</option></select></div>
+    </div>
+    <div class="actions"><button id="prepareBtn">تحضير المشاهد مبدئيًا</button><button class="secondary" id="saveBtn">حفظ المشروع</button><button class="secondary" id="clearBtn">مسح الحقول</button></div>
+    <p class="status" id="projectStatus" aria-live="polite">اكتب فكرتك للبدء. سجّل الدخول لحفظها في حسابك.</p>
+   </section>
+   <section class="panel">
+    <h3 id="scenesTitle">مخطط المشاهد</h3>
+    <p id="scenesIntro">ستظهر هنا مسودة تقسيم القصة إلى مشاهد لمراجعتها وتعديلها.</p>
+    <div id="scenes"><p class="hint" id="noScenes">لم يتم تحضير مشاهد بعد.</p></div>
+    <div class="note" id="demoNote">تنبيه: تحضير المشاهد هنا مسودة محلية أولية، وليس توليدًا فعليًا بالذكاء الاصطناعي. توليد الفيديو والصوت يحتاج إلى ربط خدمات وخادم خلفي.</div>
+   </section>
+  </div>
+  <aside>
+   <section class="panel">
+    <h3 id="accountTitle">حسابك</h3>
+    <div class="auth">
+     <div class="field"><label id="emailLabel" for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+     <div class="field"><label id="passwordLabel" for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    </div>
+    <div class="auth-actions"><button id="signupBtn">إنشاء حساب</button><button class="secondary" id="loginBtn">تسجيل الدخول</button><button class="secondary" id="googleBtn">الدخول عبر Google</button></div>
+    <p class="status" id="authStatus" aria-live="polite">غير مسجل الدخول</p>
+    <p class="hint" id="authHint">يمكنك تجربة كتابة القصة دون تسجيل الدخول، لكن حفظها في حسابك يتطلب تسجيل الدخول.</p>
+   </section>
+   <section class="panel">
+    <h3 id="overviewTitle">ملخص الحساب</h3>
+    <div class="stats"><div class="stat"><strong id="credits">—</strong><span id="creditsLabel">الأرصدة</span></div><div class="stat"><strong id="projectCount">0</strong><span id="projectsLabel">المشاريع المحفوظة هنا</span></div></div>
+    <div class="actions"><button class="secondary" id="reloadBtn">تحديث مشاريعي</button></div>
+   </section>
+   <section class="panel">
+    <h3 id="myProjectsTitle">مشاريعي</h3>
+    <div class="project-list" id="projects"><p class="hint" id="emptyProjects">سجّل الدخول لعرض مشاريعك المحفوظة.</p></div>
+   </section>
+  </aside>
+ </div>
+</main>
+<footer id="footerText">نسخة تأسيسية: الحسابات وحفظ المشاريع متصلان بـ Supabase. إنشاء الفيديو والدفع غير مفعّلين بعد.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://yvysjpddyltlaauamsnr.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_YoBlHz4fCQ2xLxvNoGzEEA_YFWXMS-Z';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let user=null, lang='ar', projectCache=[];
+const $=id=>document.getElementById(id);
+const copy={
+ ar:{brandSub:'استوديو قصتك من الفكرة إلى الفيلم',eyebrow:'استوديو صناعة الأفلام',heroTitle:'حوّل فكرتك إلى مشروع فيلم منظم',heroText:'اكتب قصتك، حدّد نوع الفيلم ومدته، حضّر المشاهد واحفظ مشروعك في حسابك للعودة إليه لاحقًا.',createTitle:'إنشاء مشروع جديد',storyLabel:'فكرة الفيلم أو القصة',storyPlaceholder:'اكتب ملخص قصتك أو فكرتك هنا...',genreLabel:'نوع الفيلم',durationLabel:'مدة الفيلم',prepare:'تحضير المشاهد مبدئيًا',save:'حفظ المشروع',clear:'مسح الحقول',scenesTitle:'مخطط المشاهد',scenesIntro:'ستظهر هنا مسودة تقسيم القصة إلى مشاهد لمراجعتها وتعديلها.',noScenes:'لم يتم تحضير مشاهد بعد.',demoNote:'تنبيه: تحضير المشاهد هنا مسودة محلية أولية، وليس توليدًا فعليًا بالذكاء الاصطناعي. توليد الفيديو والصوت يحتاج إلى ربط خدمات وخادم خلفي.',accountTitle:'حسابك',emailLabel:'البريد الإلكتروني',passwordLabel:'كلمة المرور',signup:'إنشاء حساب',login:'تسجيل الدخول',google:'الدخول عبر Google',logout:'تسجيل الخروج',notSigned:'غير مسجل الدخول',authHint:'يمكنك تجربة كتابة القصة دون تسجيل الدخول، لكن حفظها في حسابك يتطلب تسجيل الدخول.',overviewTitle:'ملخص الحساب',creditsLabel:'الأرصدة',projectsLabel:'المشاريع المحفوظة',reload:'تحديث مشاريعي',myProjectsTitle:'مشاريعي',emptyProjects:'سجّل الدخول لعرض مشاريعك المحفوظة.',footer:'نسخة تأسيسية: الحسابات وحفظ المشاريع متصلان بـ Supabase. إنشاء الفيديو والدفع غير مفعّلين بعد.',langBtn:'English',needStory:'اكتب القصة أولاً.',needLogin:'سجّل الدخول أولاً لحفظ المشروع في حسابك.',saving:'جارٍ حفظ المشروع...',saved:'تم حفظ المشروع في حسابك.',saveError:'تعذر حفظ المشروع: ',loading:'جارٍ تحميل المشاريع...',loadError:'تعذر تحميل المشاريع: ',noProjects:'لا توجد مشاريع محفوظة بعد.',signed:'تم تسجيل الدخول: ',authError:'تعذر إتمام العملية: ',created:'تم إنشاء الحساب. افحص بريدك إذا طُلب تأكيده.',loginOk:'تم تسجيل الدخول بنجاح.',scenesReady:'تم إعداد مسودة المشاهد محليًا. راجعها قبل اعتمادها.',scene:'المشهد',duration:'المدة',storyTitle:'مشروع فيلم',genreOptions:['دراما','رومانسي','مغامرة','كوميدي','وثائقي','خيال علمي','رعب'],minutes:'دقيقة',savedOnDevice:'مشروع محفوظ',status:'الحالة'},
+ en:{brandSub:'Your story studio, from idea to film',eyebrow:'FILMMAKING STUDIO',heroTitle:'Turn your idea into an organized film project',heroText:'Write your story, choose a genre and duration, prepare a scene outline, and save your project to your account.',createTitle:'Create a new project',storyLabel:'Film idea or story',storyPlaceholder:'Write your story summary or idea here...',genreLabel:'Film genre',durationLabel:'Film duration',prepare:'Prepare scene outline',save:'Save project',clear:'Clear fields',scenesTitle:'Scene outline',scenesIntro:'A draft breakdown of your story will appear here for review.',noScenes:'No scenes prepared yet.',demoNote:'Note: Scene preparation is a basic local draft, not actual AI generation. Video and audio generation require connected services and a backend.',accountTitle:'Your account',emailLabel:'Email address',passwordLabel:'Password',signup:'Create account',login:'Sign in',google:'Continue with Google',logout:'Sign out',notSigned:'Not signed in',authHint:'You can draft a story without signing in, but saving it to your account requires sign-in.',overviewTitle:'Account overview',creditsLabel:'Credits',projectsLabel:'Saved projects',reload:'Refresh projects',myProjectsTitle:'My projects',emptyProjects:'Sign in to view your saved projects.',footer:'Foundation version: accounts and project saving are connected to Supabase. Video generation and payments are not active.',langBtn:'العربية',needStory:'Write a story first.',needLogin:'Sign in first to save the project to your account.',saving:'Saving project...',saved:'Project saved to your account.',saveError:'Could not save project: ',loading:'Loading projects...',loadError:'Could not load projects: ',noProjects:'No saved projects yet.',signed:'Signed in: ',authError:'Could not complete: ',created:'Account created. Check your email if confirmation is required.',loginOk:'Signed in successfully.',scenesReady:'A local scene draft is ready. Review it before using it.',scene:'Scene',duration:'Duration',storyTitle:'Film project',genreOptions:['Drama','Romance','Adventure','Comedy','Documentary','Sci-Fi','Horror'],minutes:'min',savedOnDevice:'Saved project',status:'Status'}
+};
+function setLang(){const w=copy[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';const map={brandSub:'brandSub',eyebrow:'eyebrow',heroTitle:'heroTitle',heroText:'heroText',createTitle:'createTitle',storyLabel:'storyLabel',genreLabel:'genreLabel',durationLabel:'durationLabel',scenesTitle:'scenesTitle',scenesIntro:'scenesIntro',noScenes:'noScenes',demoNote:'demoNote',accountTitle:'accountTitle',emailLabel:'emailLabel',passwordLabel:'passwordLabel',authHint:'authHint',overviewTitle:'overviewTitle',creditsLabel:'creditsLabel',projectsLabel:'projectsLabel',myProjectsTitle:'myProjectsTitle',emptyProjects:'emptyProjects',footerText:'footer'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=w[k]});$('story').placeholder=w.storyPlaceholder;$('prepareBtn').textContent=w.prepare;$('saveBtn').textContent=w.save;$('clearBtn').textContent=w.clear;$('signupBtn').textContent=w.signup;$('loginBtn').textContent=w.login;$('googleBtn').textContent=w.google;$('logoutBtn').textContent=w.logout;$('reloadBtn').textContent=w.reload;$('langBtn').textContent=w.langBtn;const genre=$('genre');const val=genre.value;genre.innerHTML='';w.genreOptions.forEach((g,i)=>{const o=document.createElement('option');o.value=copy.ar.genreOptions[i];o.textContent=g;genre.append(o)});genre.value=val;}
+function msg(id,s){$(id).textContent=s}
+function safeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function authFail(e){msg('authStatus',copy[lang].authError+(e?.message||'Unknown error'))}
+async function refreshAuth(){const {data,error}=await db.auth.getSession();if(error){authFail(error);return}user=data.session?.user||null;$('logoutBtn').classList.toggle('hidden',!user);$('signupBtn').classList.toggle('hidden',!!user);$('loginBtn').classList.toggle('hidden',!!user);$('googleBtn').classList.toggle('hidden',!!user);if(user){msg('authStatus',copy[lang].signed+(user.email||''));await loadCredits();await loadProjects()}else{msg('authStatus',copy[lang].notSigned);$('credits').textContent='—';projectCache=[];renderProjects()}}
+async function loadCredits(){const {data,error}=await db.from('profiles').select('credits').eq('id',user.id).maybeSingle();$('credits').textContent=error?'—':(data?.credits??0)}
+async function loadProjects(){if(!user){renderProjects();return}msg('projects','');msg('projectStatus',copy[lang].loading);const {data,error}=await db.from('film_projects').select('id,title,story,genre,duration_minutes,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(20);if(error){msg('projectStatus',copy[lang].loadError+error.message);return}projectCache=data||[];$('projectCount').textContent=projectCache.length;renderProjects();msg('projectStatus',copy[lang].saved)}
+function renderProjects(){const root=$('projects');root.innerHTML='';$('projectCount').textContent=projectCache.length;if(!user){root.innerHTML='<p class="hint">'+safeText(copy[lang].emptyProjects)+'</p>';return}if(!projectCache.length){root.innerHTML='<p class="hint">'+safeText(copy[lang].noProjects)+'</p>';return}projectCache.forEach(p=>{const el=document.createElement('div');el.className='project';el.innerHTML='<strong>'+safeText(p.title||copy[lang].storyTitle)+'</strong><small>'+safeText(p.genre||'—')+' · '+safeText(p.duration_minutes||'—')+' '+safeText(copy[lang].minutes)+' · '+safeText(p.status||'draft')+'</small>';el.addEventListener('click',()=>{$('story').value=p.story||'';$('genre').value=p.genre||'دراما';$('duration').value=String(p.duration_minutes||5);window.scrollTo({top:0,behavior:'smooth'});msg('projectStatus',copy[lang].savedOnDevice)});root.append(el)})}
+function makeScenes(){const story=$('story').value.trim();if(!story){msg('projectStatus',copy[lang].needStory);return}const chunks=story.split(/(?<=[.!؟?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);const count=Math.min(6,Math.max(3,chunks.length));const groups=Array.from({length:count},()=>[]);chunks.forEach((c,i)=>groups[i%count].push(c));const root=$('scenes');root.innerHTML='';groups.forEach((g,i)=>{const box=document.createElement('div');box.className='scene';const heading=document.createElement('b');heading.textContent=copy[lang].scene+' '+(i+1);const p=document.createElement('p');p.textContent=g.join(' ')||story.slice(0,180);box.append(heading,p);root.append(box)});msg('projectStatus',copy[lang].scenesReady)}
+$('prepareBtn').onclick=makeScenes;
+$('clearBtn').onclick=()=>{$('story').value='';$('scenes').innerHTML='<p class="hint">'+safeText(copy[lang].noScenes)+'</p>';msg('projectStatus','')};
+$('saveBtn').onclick=async()=>{const story=$('story').value.trim();if(!story){msg('projectStatus',copy[lang].needStory);return}try{localStorage.setItem('filmMakerDraft',story)}catch(e){}if(!user){msg('projectStatus',copy[lang].needLogin);return}msg('projectStatus',copy[lang].saving);const title=story.split(/\n|[.!؟?]/)[0].slice(0,70)||copy[lang].storyTitle;const {error}=await db.from('film_projects').insert({user_id:user.id,title,story,genre:$('genre').value,duration_minutes:Number($('duration').value),status:'draft'});if(error){msg('projectStatus',copy[lang].saveError+error.message);return}msg('projectStatus',copy[lang].saved);await loadProjects()};
+$('signupBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){authFail({message:lang==='ar'?'أدخل البريد وكلمة المرور':'Enter email and password'});return}const {data,error}=await db.auth.signUp({email,password});if(error){authFail(error);return}msg('authStatus',copy[lang].created);if(data.session)await refreshAuth()};
+$('loginBtn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){authFail(error);return}msg('authStatus',copy[lang].loginOk);await refreshAuth()};
+$('googleBtn').onclick=async()=>{const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)authFail(error)};
+$('logoutBtn').onclick=async()=>{const {error}=await db.auth.signOut();if(error){authFail(error);return}await refreshAuth()};
+$('reloadBtn').onclick=loadProjects;
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';setLang();if(user)msg('authStatus',copy[lang].signed+(user.email||''));renderProjects()};
+db.auth.onAuthStateChange(()=>{refreshAuth()});
+setLang();try{const draft=localStorage.getItem('filmMakerDraft');if(draft)$('story').value=draft}catch(e){}refreshAuth();
+</script>
+</body>
+</html>
